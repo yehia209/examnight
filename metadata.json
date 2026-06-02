@@ -1,0 +1,6 @@
+{
+  "name": "Exam Night Slides",
+  "description": "تحويل أي PDF أكاديمي إلى ملومة ليلة الامتحان وسلايدات مذاكرة ذكية وممتعة باللهجة المصرية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

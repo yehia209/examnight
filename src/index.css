@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Cairo", sans-serif;
+  --font-handwritten: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-yellow: #FFD100;
+  --color-brand-dark: #1A1A1A;
+  --color-notebook-bg: #fdfbf7;
+  --color-notebook-red: #f87171;
+  --color-notebook-blue: #60a5fa;
+}
+
+/* Hard Solid Shadows typical of Bold Typography / Neo-brutalist theme */
+.shadow-hard-sm {
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.shadow-hard-md {
+  box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.shadow-hard-lg {
+  box-shadow: 12px 12px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.shadow-hard-yellow {
+  box-shadow: 4px 4px 0px 0px #FFD100;
+}
+
+/* Notebook paper aesthetic styling */
+.notebook-paper {
+  background-color: var(--color-notebook-bg);
+  background-image: linear-gradient(#f1eedb 1px, transparent 1px);
+  background-size: 100% 2.2rem;
+  line-height: 2.2rem;
+  position: relative;
+}
+
+.notebook-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.5rem;
+  width: 1px;
+  background-color: var(--color-notebook-red);
+  opacity: 0.5;
+}
+
+/* Clean UI customization for scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations and extra utility classes */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(248, 113, 113, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0);
+  }
+}
+
+.fire-pulse {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Notebook paper style for printed elements */
+.notebook-paper-print {
+  background-color: var(--color-notebook-bg);
+  background-image: linear-gradient(#e5e1ca 1px, transparent 1px);
+  background-size: 100% 2rem;
+  line-height: 2rem;
+  position: relative;
+}
+
+/* Advanced Browser Printing Setup */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+    font-size: 12px;
+  }
+  
+  header, footer, .print\:hidden, button, select, select-parent {
+    display: none !important;
+  }
+
+  /* Force print background graphics */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Prevent split elements across pages */
+  .print\:break-before-page {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .print\:break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
